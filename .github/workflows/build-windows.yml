@@ -36,7 +36,7 @@ jobs:
             --name "VerificadorServicioSocial" `
             --collect-all customtkinter `
             --collect-all playwright `
-            app_servicio_social.py
+            bot.py
 
       - name: Comprimir carpeta lista para distribuir
         run: Compress-Archive -Path dist\VerificadorServicioSocial\* -DestinationPath VerificadorServicioSocial-Windows.zip
