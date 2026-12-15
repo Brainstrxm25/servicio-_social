@@ -28,10 +28,10 @@ class AppBotServicio(ctk.CTk):
         self.frame_login = ctk.CTkFrame(self)
         self.frame_login.pack(padx=25, pady=5, fill="x")
 
-        self.entry_usuario = ctk.CTkEntry(self.frame_login, placeholder_text="Tu número de cuenta / usuario", width=440)
+        self.entry_usuario = ctk.CTkEntry(self.frame_login, placeholder_text="4091", width=440)
         self.entry_usuario.pack(pady=(15, 10), padx=20)
 
-        self.entry_pass = ctk.CTkEntry(self.frame_login, placeholder_text="Tu contraseña", show="*", width=440)
+        self.entry_pass = ctk.CTkEntry(self.frame_login, placeholder_text="vivis1971", show="*", width=440)
         self.entry_pass.pack(pady=(0, 15), padx=20)
 
         # Selección de archivo
@@ -111,7 +111,7 @@ class AppBotServicio(ctk.CTk):
                 page = browser.new_page()
 
                 # --- AJUSTA AQUÍ TUS SELECTORES ---
-                page.goto("https://portal.tu-escuela.edu.mx/login")
+                page.goto("http://sistemas.uaeh.edu.mx/dce/cons_alum/index.php")
                 page.fill("#txtCuenta", usuario)
                 page.fill("#txtPassword", password)
                 page.click("#btnLogin")
@@ -119,7 +119,7 @@ class AppBotServicio(ctk.CTk):
 
                 for idx, cuenta in enumerate(cuentas, start=1):
                     try:
-                        page.goto("https://portal.tu-escuela.edu.mx/consulta-alumnos")
+                        page.goto("http://sistemas.uaeh.edu.mx/dce/cons_alum/index.php")
                         page.fill("#inputBuscarAlumno", cuenta)
                         page.click("#btnBuscar")
                         page.wait_for_selector("#tablaMaterias", timeout=5000)
@@ -128,7 +128,7 @@ class AppBotServicio(ctk.CTk):
                         estatus = "No encontrada"
                         for fila in filas:
                             if "SERVICIO SOCIAL" in fila.upper():
-                                estatus = "Acreditada" if ("ACREDITADA" in fila.upper() or "APROBADA" in fila.upper()) else "No acreditada"
+                                estatus = "A" if ("A" in fila.upper() or "ACREDITADA" in fila.upper()) else "No acreditada"
                                 break
 
                         resultados.append({"Cuenta": cuenta, "Estatus": estatus})
